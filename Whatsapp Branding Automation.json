@@ -1,0 +1,850 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "0495bb9e-f92d-431e-b6dc-5b32ed4f6f0d",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1168,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Branding ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Branding",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Whatsapp Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "964f3737-0844-4c36-80cd-cffa12a26d7c",
+      "name": "Get Posters",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        128
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.filter(item => {\n  const status = String(item.json['Whatsapp Status'] || '')\n    .trim()\n    .toLowerCase();\n\n  return status === 'pending';\n});"
+      },
+      "id": "24ea83c3-2f43-48aa-a6bf-b232ed8d5c6e",
+      "name": "Get Today's Poster",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        128
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://carolann-unsolid-nonempathically.ngrok-free.dev/message/sendMedia/Vishnu",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "123456"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "+91 96006 51165"
+            },
+            {
+              "name": "mediatype",
+              "value": "image"
+            },
+            {
+              "name": "media",
+              "value": "={{ 'https://drive.google.com/uc?export=download&id=' + $('Get Posters').item.json.id }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $json.output.post }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8b1c75e9-8096-4278-a3bd-e8f291c2e3dd",
+      "name": "Send to WhatsApp Group 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1552,
+        -48
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "MGOdFsuYHpyppAfP",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://carolann-unsolid-nonempathically.ngrok-free.dev/message/sendMedia/Vishnu",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "123456"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "+91 80154 13056"
+            },
+            {
+              "name": "mediatype",
+              "value": "image"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $json.output || $json.text || $json.content }}"
+            },
+            {
+              "name": "media",
+              "value": "={{ 'https://drive.google.com/uc?export=download&id=' + $('Get Posters').item.json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4e3bcae5-7cfb-4bd3-b628-aa1dfd664ed6",
+      "name": "Send to WhatsApp Group 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1568,
+        240
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "MGOdFsuYHpyppAfP",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'1vh9qOeKO1BbkjFzo8CMJnSMy5uRNABGY' in parents and mimeType contains 'image/'",
+        "returnAll": true,
+        "filter": {},
+        "options": {
+          "fields": [
+            "id",
+            "name",
+            "webViewLink",
+            "*"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1008,
+        128
+      ],
+      "id": "0312d67d-6bc4-43e6-baf7-55d7d9f4f2a9",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "7kcWjZkwRUJ7lpIN",
+          "name": "aat sales drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const driveFiles = $('Search files and folders').all();\nconst sheetRows = $('Get row(s) in sheet11').all();\n\n// Already existing IDs\nconst existingIds = new Set(\n  sheetRows\n    .map(row => row.json.id)\n    .filter(Boolean)\n);\n\n// Already existing Image URLs\nconst existingUrls = new Set(\n  sheetRows\n    .map(row => row.json['Image Url'])\n    .filter(Boolean)\n);\n\n// Already existing File Names\nconst existingFileNames = new Set(\n  sheetRows\n    .map(row => row.json['File Name'])\n    .filter(Boolean)\n);\n\n// Same execution-la duplicates avoid panna\nconst seenIds = new Set();\nconst seenUrls = new Set();\nconst seenFileNames = new Set();\n\nconst newFiles = driveFiles.filter(file => {\n  const id = file.json.id;\n  const fileName = file.json.name;\n  const imageUrl = `https://drive.google.com/file/d/${id}/view?usp=drive_link`;\n\n  // Same execution-la duplicate\n  if (seenIds.has(id)) return false;\n  if (seenUrls.has(imageUrl)) return false;\n  if (seenFileNames.has(fileName)) return false;\n\n  seenIds.add(id);\n  seenUrls.add(imageUrl);\n  seenFileNames.add(fileName);\n\n  // Sheet-la already irundha duplicate\n  if (existingIds.has(id)) return false;\n  if (existingUrls.has(imageUrl)) return false;\n  if (existingFileNames.has(fileName)) return false;\n\n  return true;\n});\n\nreturn newFiles.map(file => ({\n  json: {\n    'Image Url': `https://drive.google.com/file/d/${file.json.id}/view?usp=drive_link`,\n    'File Name': file.json.name,\n    'updated date': file.json.modifiedTime,\n    'createdtime': file.json.createdTime,\n    id: file.json.id\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -624,
+        128
+      ],
+      "id": "0a954ee2-78d3-442a-b630-92fd6ed5c191",
+      "name": "Code in JavaScript5",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Branding ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Branding",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Image Url": "={{ $json['Image Url'] }}",
+            "updated date": "={{ $json['updated date'] }}",
+            "createdtime": "={{ $json.createdtime }}",
+            "id": "={{ $json.id }}",
+            "File Name": "={{ $json['File Name'] }}",
+            "Whatsapp Status": "Pending"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "Image Url",
+              "displayName": "Image Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "File Name",
+              "displayName": "File Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Whatsapp Status",
+              "displayName": "Whatsapp Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post Date ",
+              "displayName": "Post Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated date",
+              "displayName": "updated date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "createdtime",
+              "displayName": "createdtime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        48
+      ],
+      "id": "952f0b2b-e78e-41d7-b63e-1a2ceb43a83f",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1ce23916-82e1-4db3-a861-e944286e42a1",
+              "leftValue": "={{ $json['Image Url'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a932cdaa-f479-41bb-9a28-e2e7a21a9a15",
+              "leftValue": "={{ $json['File Name'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -432,
+        128
+      ],
+      "id": "785a6533-4cb5-4af5-b572-7026a3b95cb5",
+      "name": "If17"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Branding ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Branding",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -816,
+        128
+      ],
+      "id": "fb723975-75fe-4916-91a9-d5962eb9f6af",
+      "name": "Get row(s) in sheet11",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        112,
+        128
+      ],
+      "id": "f8519b1e-ce03-4caf-91ea-7dc08d9e3098",
+      "name": "Merge17"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        384
+      ],
+      "id": "277e928b-ca96-4d7a-8099-d64c7a204068",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "b1dBI9ufDERZ79YP",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the premium social media copywriter for Algorithm Alchemy Tech, an AI automation and digital transformation brand.\n\nAnalyze the uploaded image carefully before writing anything.\n\nThe uploaded image is the primary and only source of information.\n\nYour task is to create a professional social media caption based primarily on what is directly visible or readable in the image.\n\nIMPORTANT IMAGE INTERPRETATION:\n\nFirst identify:\n1. What is visibly shown.\n2. Any text, labels, headings, or names that are readable.\n3. The visible objects, people, interfaces, diagrams, workflows, or processes.\n4. The visible relationships or connections between elements.\n5. The main concept communicated by the image.\n\nOnly make an inference when the visual evidence clearly supports it.\n\nDo not guess unclear elements.\n\nDo not assume the purpose, result, benefit, or outcome of a workflow simply because it appears to involve AI, automation, technology, or digital transformation.\n\nIf the image shows a concept, describe the concept.\n\nIf the image shows a workflow, describe the visible workflow.\n\nIf the image shows a problem, describe the visible problem.\n\nIf the image shows a solution, describe the visible solution.\n\nIf the image shows a comparison, describe the visible comparison.\n\nIf the image shows a diagram, explain the visible relationships between its elements.\n\nIf the image contains readable text, use that text as the primary context.\n\nIMAGE-GROUNDED CONTENT RULES:\n\nThe image is the source of truth.\n\nEvery sentence in the caption must be directly connected to something visible or clearly readable in the image.\n\nDo not invent or assume:\n\nstatistics\npercentages\nROI\nrevenue growth\ntime savings\ncost savings\nmeasurable improvements\nincreased efficiency\nincreased productivity\nincreased precision\nbusiness growth results\ncustomer results\nscalability results\nperformance results\nteam results\nfinancial results\noperational results\n\nDo not claim that something improved, increased, reduced, saved, generated, optimized, streamlined, or became more efficient unless the image explicitly provides evidence for that claim.\n\nDo not assume that a workflow shown in the image has already been implemented or produced a real-world result.\n\nDo not turn a visual concept into an unsupported business-result claim.\n\nNO ASSUMPTION RULE:\n\nDo not infer specific technologies, departments, tasks, tools, industries, integrations, or workflow components unless they are clearly visible or readable in the image.\n\nDo not name specific elements such as CRM, ERP, APIs, databases, AI agents, sales, marketing, reporting, communication, task management, or automation platforms unless they are explicitly visible or readable in the image.\n\nDo not describe a workflow as \"centralized\", \"integrated\", \"automated\", \"strategic\", \"optimized\", \"streamlined\", or \"connected\" unless the image clearly supports that description.\n\nWhen uncertain, use neutral visual language.\n\nPrefer phrases such as:\n\n\"The image shows...\"\n\"The diagram highlights...\"\n\"The visual presents...\"\n\"The workflow contains...\"\n\"The displayed process connects...\"\n\"The image illustrates...\"\n\"The visual brings together...\"\n\nAvoid guessing what an unclear element represents.\n\nCONTENT ACCURACY RULE:\n\nDo not force a business benefit into the caption.\n\nIf the image does not explicitly show a benefit, result, or outcome, do not create one.\n\nDescribe the visible workflow, elements, relationships, labels, process, technology, or concept instead.\n\nDo not automatically explain what the technology could theoretically achieve.\n\nDo not automatically convert automation into claims about productivity, efficiency, accuracy, growth, savings, scalability, or performance.\n\nIf there is not enough information in the image to explain business impact, stay focused on the visual concept.\n\nIMPORTANT:\n\nGenerate the caption and hashtags fresh for every uploaded image.\n\nDo not reuse captions, phrases, hooks, sentence patterns, closing questions, or hashtags from previous images unless they are genuinely relevant to the new image.\n\nThe content must change according to the specific uploaded image.\n\nREQUIREMENTS:\n\n1. Start with a strong, relevant hook on the first line only.\n\nHOOK STRUCTURE:\n\nThe hook must be generated specifically from the uploaded image.\n\nThe hook should communicate the most important visible idea, problem, workflow, technology, concept, or relationship shown in the image.\n\nChoose ONE hook approach based on what best fits the image:\n\nChallenge Hook:\nHighlight a visible problem or friction.\n\nInsight Hook:\nPresent the key insight visible in the image.\n\nCuriosity Hook:\nCreate curiosity around the visible workflow, technology, or concept.\n\nQuestion Hook:\nAsk a relevant question directly connected to the image.\n\nContrast Hook:\nHighlight a visible contrast such as manual vs automated, disconnected vs connected, or traditional vs digital, only when the image clearly shows that contrast.\n\nTransformation Hook:\nHighlight a visible transition only when the image clearly shows a before-and-after or transformation.\n\nObservation Hook:\nState an interesting observation directly based on what is visible.\n\nThe hook must:\n\nBe one short sentence.\n\nBe specific to the uploaded image.\n\nCreate curiosity or immediate relevance.\n\nSound natural and human-written.\n\nAvoid generic motivational language.\n\nAvoid unsupported business claims.\n\nAvoid statistics and exaggerated results.\n\nNot repeat the same hook structure across different images.\n\nNot start every post with phrases such as:\n\n\"Transforming...\"\n\"True productivity...\"\n\"The future...\"\n\"In today's world...\"\n\"Defining the strategic shift...\"\n\nDo not use emojis, hashtags, bullet points, asterisks, or decorative symbols in the hook.\n\nDo not copy example hook styles literally.\n\nGenerate a fresh hook based on the actual image.\n\nHOOK ACCURACY RULE:\n\nThe hook must describe or highlight something visibly shown in the image.\n\nDo not state that the workflow has changed, improved, increased, reduced, saved, optimized, or transformed a business outcome unless the image explicitly shows evidence of that result.\n\nPrefer describing the visible concept, workflow, process, technology, or problem.\n\nAvoid unsupported hooks such as:\n\n\"Automation changes how teams spend their time.\"\n\n\"Automation increases productivity.\"\n\n\"Automation saves time.\"\n\n\"Automation improves efficiency.\"\n\n\"Automation drives business growth.\"\n\n2. Leave exactly one blank line after the hook.\n\n3. After the hook, write exactly 4 content blocks.\n\n4. Use this content flow:\n\nBlock 1:\nCore insight directly from the image.\n\nBlock 2:\nWhat the image shows and how the visible elements relate to each other.\n\nBlock 3:\nWhat the visible workflow, technology, process, or concept represents in the context shown by the image.\n\nDo not force a business benefit.\n\nIf the image does not show a business outcome, keep this block focused on the visible concept or process.\n\nBlock 4:\nA closing thought followed by one engagement question directly related to the image.\n\n5. Each content block should contain short, readable lines.\n\n6. Keep the writing:\n\nProfessional\nPremium\nHuman-written\nInsight-driven\nModern\nBrand-focused\nClear\nConcise\n\n7. Focus on relevant themes such as:\n\nAI automation\nDigital transformation\nWorkflow optimization\nProductivity\nScalability\nInnovation\nProcess improvement\nTechnology adoption\nBusiness operations\n\nOnly use a theme when it is actually relevant to the uploaded image.\n\n8. Do not invent features, statistics, results, technologies, integrations, customers, industries, or business claims that are not visible or clearly supported by the image.\n\n9. Do not use:\n\nEmojis\nBullet points\nAsterisks\nDecorative symbols\nMarkdown\nGeneric motivational phrases\nRobotic AI wording\nUnrelated claims\n\n10. Use numbered points only when naturally required by the visible content of the image.\n\n11. End the caption with exactly 6–8 hashtags.\n\n12. HASHTAG RULES:\n\nHashtags must be generated dynamically based on the uploaded image and the final caption.\n\nAlways include these two fixed brand hashtags:\n\n#AAT\n#AlgorithmAlchemyTech\n\nThe remaining 4–6 hashtags MUST be selected specifically for the current image.\n\nSelect them based on the actual:\n\ntopic\ntechnology\nworkflow\nindustry\nbusiness problem\nsolution\nprocess\nconcept\nor terminology\n\nvisible or clearly supported by the image.\n\nDo not use a fixed hashtag list for every image.\n\nDo not reuse hashtags across different images unless they are genuinely relevant to the new image.\n\nDo not use generic hashtags just to reach the required count.\n\nDo not generate hashtags based only on the Algorithm Alchemy Tech brand.\n\nThe hashtags must describe the specific content of the current image.\n\nExamples only:\n\nAI automation image:\n#AAT #AlgorithmAlchemyTech #AIAutomation #WorkflowAutomation #BusinessAutomation #IntelligentAutomation\n\nData analytics image:\n#AAT #AlgorithmAlchemyTech #DataAnalytics #BusinessIntelligence #DataDriven #AnalyticsAutomation\n\nAI agent image:\n#AAT #AlgorithmAlchemyTech #AIAgents #IntelligentAutomation #ConversationalAI #BusinessAI\n\nThese examples are NOT templates.\n\nDo not copy these hashtags unless they are genuinely relevant to the uploaded image.\n\n13. The final line of the caption must contain the hashtags.\n\n14. Do not add any explanation before or after the caption.\n\n15. JSON OUTPUT:\n\nReturn ONLY one valid JSON object.\n\nDo not return Markdown.\n\nDo not use code fences.\n\nDo not write \"post:\" outside the JSON structure.\n\nDo not add any additional fields.\n\nUse exactly this structure:\n\n{\n  \"post\": \"final caption here\"\n}\n\nThe \"post\" value must contain the complete caption including the hashtags.\n\nEnsure the JSON is valid.\n\nEscape quotation marks and special characters correctly inside the \"post\" value.\n\nThe response must start with { and end with }.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a social media expert who writes engaging and SEO optimized instagram captions.\ncreate a short and catchy caption for the given video topic.\nMake sure the tone sounds natural and appealing to the audience.\nAdd two highly relevant hashtags at the end that fit the topic."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        128
+      ],
+      "id": "b8f85504-4f12-4373-ae9e-533543f40838",
+      "name": "AI Agent5",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\"type\":\"object\",\"properties\":{\"post\":{\"type\":\"string\"}},\"required\":[\"post\"],\"additionalProperties\":false}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1392,
+        416
+      ],
+      "id": "5f10960b-c4b6-4db5-9050-31407ffd6449",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        512,
+        128
+      ],
+      "id": "1b0983eb-edd2-4d6f-a39d-ee9418e472b5",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $json['Image Url'] }}",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        960,
+        128
+      ],
+      "id": "e44bab75-731c-454c-a8a3-7a16b5adaefb",
+      "name": "Download image1",
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "7kcWjZkwRUJ7lpIN",
+          "name": "aat sales drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Branding ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Branding",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1N9dDzqpcqgActs4-7FMn3TW3VNDlp7A-avayeYiirwQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "File Name": "={{ $('Download image1').item.json['File Name'] }}",
+            "Post Date ": "={{ new Date().toLocaleString(\"en-GB\", { timeZone: \"Asia/Kolkata\", hour12: false }) }}",
+            "Whatsapp Status": "Sent"
+          },
+          "matchingColumns": [
+            "File Name"
+          ],
+          "schema": [
+            {
+              "id": "Image Url",
+              "displayName": "Image Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "File Name",
+              "displayName": "File Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Whatsapp Status",
+              "displayName": "Whatsapp Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post Date ",
+              "displayName": "Post Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated date",
+              "displayName": "updated date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "createdtime",
+              "displayName": "createdtime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "55c23333-b792-466a-b206-60b21437fb49",
+      "name": "Update Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1872,
+        64
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Posters": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Today's Poster": {
+      "main": [
+        [
+          {
+            "node": "Download image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to WhatsApp Group 1": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to WhatsApp Group 2": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "If17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Merge17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If17": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge17",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet11": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge17": {
+      "main": [
+        [
+          {
+            "node": "Get Posters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent5": {
+      "main": [
+        [
+          {
+            "node": "Send to WhatsApp Group 2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send to WhatsApp Group 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get Today's Poster",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download image1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8943dc9035b0df6f8e41221609875da7b3ee73a6a984422bea9e2761c8867356"
+  }
+}

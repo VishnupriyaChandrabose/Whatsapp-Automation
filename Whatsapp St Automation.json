@@ -1,0 +1,624 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Status ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "STS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ac06015a-a255-484f-88b8-67188c1bbe51",
+      "name": "Get Pending Videos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        432
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "pending-condition",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Pending",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "737cbe65-86e3-449a-8e5b-74816eb97452",
+      "name": "Check Pending",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json['Video URL'] }}",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "id": "e1f8736e-f06d-43b4-b9bb-3fd7c7ecc495",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1632,
+        432
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "7kcWjZkwRUJ7lpIN",
+          "name": "aat sales drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Status ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "STS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "File Name": "={{ $('Download Video').item.json['File Name'] }}",
+            "Status": "Sent",
+            "Posted Time": "={{ new Date().toLocaleString(\"en-GB\", { timeZone: \"Asia/Kolkata\", hour12: false }) }}"
+          },
+          "matchingColumns": [
+            "File Name"
+          ],
+          "schema": [
+            {
+              "id": "Video URL",
+              "displayName": "Video URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "File Name",
+              "displayName": "File Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posted Time",
+              "displayName": "Posted Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "29f70c82-47f1-41f7-98f1-d45c91c7ba7a",
+      "name": "Update Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2656,
+        432
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://carolann-unsolid-nonempathically.ngrok-free.dev/message/sendStatus/Vishnu",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "123456"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"text\",\n  \"content\": \"TEST STATUS FROM N8N\",\n  \"backgroundColor\": \"#008000\",\n  \"font\": 1,\n  \"allContacts\": true\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "08e6ffbf-9150-4ba9-bf57-c865e687c257",
+      "name": "Publish WhatsApp Status1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "8f7e3db7-915a-491d-82b6-bf7b43d2ebd8",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -416,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'1xhCRiA8S_yA_7Cs7dIoBph72QGtaZ_wT' in parents and mimeType contains 'video/' and trashed = false",
+        "returnAll": true,
+        "filter": {},
+        "options": {
+          "fields": [
+            "id",
+            "name",
+            "webViewLink",
+            "*"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -224,
+        432
+      ],
+      "id": "6217e8c3-2a39-4920-a3e0-2b24e0428b96",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "7kcWjZkwRUJ7lpIN",
+          "name": "aat sales drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const driveFiles = $('Search files and folders').all();\nconst sheetRows = $('Get row(s) in sheet11').all();\n\n// Already existing Video URLs\nconst existingVideoUrls = new Set(\n  sheetRows\n    .map(row => row.json['Video Url'])\n    .filter(Boolean)\n);\n\n// Already existing File Names\nconst existingFileNames = new Set(\n  sheetRows\n    .map(row => row.json['File Name'])\n    .filter(Boolean)\n);\n\n// Same execution-la duplicates avoid panna\nconst seenVideoUrls = new Set();\nconst seenFileNames = new Set();\n\nconst newFiles = driveFiles.filter(file => {\n  const id = file.json.id;\n  const fileName = file.json.name;\n\n  const videoUrl = `https://drive.google.com/file/d/${id}/view?usp=drive_link`;\n\n  // Same execution-la duplicate\n  if (seenVideoUrls.has(videoUrl)) return false;\n  if (seenFileNames.has(fileName)) return false;\n\n  seenVideoUrls.add(videoUrl);\n  seenFileNames.add(fileName);\n\n  // Sheet-la already irundha duplicate\n  if (existingVideoUrls.has(videoUrl)) return false;\n  if (existingFileNames.has(fileName)) return false;\n\n  return true;\n});\n\nreturn newFiles.map(file => ({\n  json: {\n    'Video Url': `https://drive.google.com/file/d/${file.json.id}/view?usp=drive_link`,\n    'File Name': file.json.name,\n    'updated date': file.json.modifiedTime,\n    'createdtime': file.json.createdTime,\n    id: file.json.id\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        432
+      ],
+      "id": "87010800-a702-4225-8d60-612dcc7facaa",
+      "name": "Code in JavaScript5",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Status ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "STS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Video URL": "={{ $json['Video Url'] }}",
+            "File Name": "={{ $json['File Name'] }}",
+            "Status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Video URL",
+              "displayName": "Video URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "File Name",
+              "displayName": "File Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posted Time",
+              "displayName": "Posted Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        352
+      ],
+      "id": "74eeb6e4-926a-444c-9d17-c685384a526d",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1ce23916-82e1-4db3-a861-e944286e42a1",
+              "leftValue": "={{ $json['Video Url'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a932cdaa-f479-41bb-9a28-e2e7a21a9a15",
+              "leftValue": "={{ $json['File Name'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        320,
+        432
+      ],
+      "id": "9fc08f74-650e-4e3f-977a-680da49fb264",
+      "name": "If17"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws",
+          "mode": "list",
+          "cachedResultName": "Whatsapp Status ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "STS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E-mYzMTu43r25OOHM4B4yjf7qmrUPeUTdQZt42Wcnws/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -64,
+        432
+      ],
+      "id": "d00a69f3-764d-48dc-a7fa-227d155a7041",
+      "name": "Get row(s) in sheet11",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        816,
+        432
+      ],
+      "id": "26e81a16-e141-4419-a70a-dd34c3227894",
+      "name": "Merge17"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1424,
+        416
+      ],
+      "id": "c778c58e-6963-4313-9d26-88e805982b5c",
+      "name": "Loop Over Items"
+    }
+  ],
+  "connections": {
+    "Get Pending Videos": {
+      "main": [
+        [
+          {
+            "node": "Check Pending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Pending": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Publish WhatsApp Status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish WhatsApp Status1": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "If17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Merge17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If17": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge17",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet11": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge17": {
+      "main": [
+        [
+          {
+            "node": "Get Pending Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8943dc9035b0df6f8e41221609875da7b3ee73a6a984422bea9e2761c8867356"
+  }
+}
