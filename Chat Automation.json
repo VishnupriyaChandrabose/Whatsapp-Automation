@@ -1,0 +1,194 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "instanceName": "Vishnu",
+        "options": {}
+      },
+      "id": "1efdfe3b-f087-4f55-816d-a0fd7161253d",
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-evolution-api-english.evolutionApiTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -80
+      ],
+      "webhookId": "1bfa046c-db51-4e8e-8234-ba66c2d2574c",
+      "credentials": {},
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.data ? $json : $json.rawBody;\n\nif (!payload || !payload.data || !payload.data.key) {\n  return [{ json: { valid: false } }];\n}\n\nconst data = payload.data;\n\n// Ignore bot messages\nif (data.key.fromMe) {\n  return [{ json: { valid: false } }];\n}\n\nconst message =\n  data.message?.conversation ||\n  data.message?.extendedTextMessage?.text ||\n  data.message?.imageMessage?.caption ||\n  null;\n\nif (!message) {\n  return [{ json: { valid: false } }];\n}\n\nreturn [{\n  json: {\n    valid: true,\n    phone: data.key.remoteJid.replace('@s.whatsapp.net', ''),\n    message,\n    name: data.pushName || 'Customer'\n  }\n}];"
+      },
+      "id": "5b7a49be-6af2-4a41-bfcb-cd0856bb37ec",
+      "name": "Extract Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "eed75f96-5b23-4fb9-b18f-14d7b4e5378f",
+      "name": "IF Valid Message",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        368,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a friendly Tamil WhatsApp assistant for a printing shop. Keep replies short (2-3 lines), natural, and ask one question."
+            },
+            {
+              "content": "={{ $json.message }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4d748395-2bf3-4528-824c-bc39d6dbf662",
+      "name": "AI Response",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [
+        576,
+        -80
+      ],
+      "retryOnFail": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "LhkfAr7SGaiMqUu8",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let text = '';\n\nif ($json.message?.content) {\n  text = $json.message.content;\n} else if ($json.choices?.[0]?.message?.content) {\n  text = $json.choices[0].message.content;\n}\n\nif (!text) {\n  text = 'Hi 👋 Please send your requirement again.';\n}\n\nreturn [{ json: { phone: $('Extract Data').item.json.phone, reply: text } }];"
+      },
+      "id": "45466731-dea8-4d7e-9539-11d2e780a757",
+      "name": "Prepare Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "Vishnu",
+        "remoteJid": "={{ $json.phone + '@s.whatsapp.net' }}",
+        "messageText": "={{ $json.reply }}",
+        "options_message": {}
+      },
+      "id": "440d7150-5146-4ce2-a8c9-eff093137e78",
+      "name": "Send WhatsApp",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -80
+      ],
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Data": {
+      "main": [
+        [
+          {
+            "node": "IF Valid Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Valid Message": {
+      "main": [
+        [
+          {
+            "node": "AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Response": {
+      "main": [
+        [
+          {
+            "node": "Prepare Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Reply": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8943dc9035b0df6f8e41221609875da7b3ee73a6a984422bea9e2761c8867356"
+  }
+}
